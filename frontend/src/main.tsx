@@ -133,8 +133,9 @@ function Navigation() {
 function RouteMetadata() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    const routePath = pathname.replace(/\/+$/, "") || "/";
     const project = portfolio.projects.find(
-      (p) => `/work/${p.slug}` === pathname,
+      (p) => `/work/${p.slug}` === routePath,
     );
     const names: Record<string, string> = {
       "/": "Software Engineer",
@@ -143,7 +144,7 @@ function RouteMetadata() {
       "/about": "About",
       "/contact": "Contact",
     };
-    document.title = `${project?.name ?? names[pathname] ?? "Page not found"} � Parth Dhote`;
+    document.title = `${project?.name ?? names[routePath] ?? "Page not found"} � Parth Dhote`;
     const descriptions: Record<string, string> = {
       "/": "Parth Dhote, a Computer Science student at IIIT Bhopal building reliable backend systems and evidence-driven AI applications.",
       "/engineering":
@@ -157,7 +158,7 @@ function RouteMetadata() {
     };
     const description =
       project?.summary ??
-      descriptions[pathname] ??
+      descriptions[routePath] ??
       "Explore Parth Dhote�s engineering work.";
     document
       .querySelector('meta[name="description"]')

@@ -16,7 +16,7 @@ From `frontend`, set public build variables to the verified origins:
 
 ```powershell
 $env:SITE_URL='https://parthdhote.pages.dev'
-$env:VITE_API_BASE_URL='https://the-verified-render-service.onrender.com'
+$env:VITE_API_BASE_URL='https://parth-portfolio-api-t93g.onrender.com'
 npm ci
 # Linux CI only; Windows builds use installed Chrome.
 npx playwright install --with-deps chromium
@@ -65,3 +65,9 @@ GitHub Pages at `https://parthdhote54.github.io` stays available. Do not delete 
 `npm run build:cloudflare` runs `scripts/audit-public.mjs` against exactly `dist`: secret patterns, prohibited credential/archive/source-map artifacts, symlinks and size/count limits. The approved public resume and existing project evidence are deliberately included. No `.env`, DB dump, logs, local CLI configuration or API token belongs in `dist`.
 
 `scripts/check-cloudflare.mjs` tests all routes, CSP, fonts/layout assets, static resume checksum, backend-unavailable rendering and simulated contact acceptance locally. `docs/reports/cloudflare-local.json` distinguishes simulated checks from real cloud verification. Public verification must separately report actual health/CORS responses and an explicitly synthetic contact submission; successful static deployment alone does not establish backend connectivity.
+
+## Current deployed state
+
+Verified production frontend: https://parthdhote.pages.dev . API: https://parth-portfolio-api-t93g.onrender.com . Neon project: `empty-unit-46673011` (`engineering-portfolio`), PostgreSQL 16, Free. Application traffic uses the pooled `portfolio_app` connection; Flyway uses a separate direct owner connection through `MIGRATION_DB_URL`, `MIGRATION_DB_USER` and `MIGRATION_DB_PASSWORD`. Both use TLS.
+
+Render service `srv-dci1kdqfngtc73e8mcr0` is Free, deploys branch `deployment/cloudflare`, and automatically deploys commits affecting `backend/**`, `content/**` or `render.yaml`. Cloudflare repository variables are configured. Its Actions job remains gated by `CLOUDFLARE_DEPLOY_ENABLED` until a durable account-scoped Pages Edit API token is saved as the encrypted GitHub secret `CLOUDFLARE_API_TOKEN`; after that set the variable to `true` and dispatch the workflow on `deployment/cloudflare`. The local Wrangler OAuth session is deliberately not exported to GitHub. Manual CLI deployment is already live and verified. See the [deployment report](../reports/cloudflare-deployment.md).

@@ -5,7 +5,7 @@ import { auditPublic } from "./audit-public.mjs";
 
 const base = process.env.CHECK_SITE_URL || "http://127.0.0.1:8788";
 const api =
-  process.env.CHECK_API_URL || "https://parth-portfolio-api.onrender.com";
+  process.env.CHECK_API_URL || "https://parth-portfolio-api-t93g.onrender.com";
 const content = JSON.parse(await readFile("../content/portfolio.json", "utf8"));
 const routes = [
   "/",

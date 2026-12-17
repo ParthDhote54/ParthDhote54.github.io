@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-12-17T17:28:29.836Z",
+  "base": "https://parthdhote.pages.dev",
+  "api": "https://parth-portfolio-api-t93g.onrender.com",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "backendUnavailable": true
+    },
+    {
+      "path": "/engineering",
+      "status": 200,
+      "backendUnavailable": true
+    },
+    {
+      "path": "/coding-journey",
+      "status": 200,
+      "backendUnavailable": true
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "backendUnavailable": true
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "backendUnavailable": true
+    },
+    {
+      "path": "/work/reconguard-ai",
+      "status": 200,
+      "backendUnavailable": true
+    },
+    {
+      "path": "/work/verifiai",
+      "status": 200,
+      "backendUnavailable": true
+    },
+    {
+      "path": "/work/webhook-reliability",
+      "status": 200,
+      "backendUnavailable": true
+    }
+  ],
+  "publicAudit": {
+    "files": 55,
+    "totalBytes": 2305946,
+    "largestAssetBytes": 359081,
+    "secretPatternFindings": 0,
+    "scope": "Generated static output; pattern scan is not a full security certification"
+  },
+  "staticResume": "hash verified",
+  "contactFailure": "preserved input; no false success",
+  "contactSuccess": "simulated, not sent to live backend",
+  "fallback": "passed",
+  "cloudDeploymentVerified": false
+}

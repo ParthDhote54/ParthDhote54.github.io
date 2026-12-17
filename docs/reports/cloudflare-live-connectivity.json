@@ -1,0 +1,73 @@
+{
+  "verifiedAt": "2026-12-17T17:28:12.348Z",
+  "site": "https://parthdhote.pages.dev",
+  "api": "https://parth-portfolio-api-t93g.onrender.com",
+  "checks": [
+    {
+      "path": "/actuator/health",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/profile",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/projects",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/projects/reconguard-ai",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/projects/verifiai",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/projects/webhook-reliability",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/skills",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/open-source",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/resume",
+      "status": 200
+    },
+    {
+      "corsOrigin": "https://parthdhote.pages.dev",
+      "allowed": true,
+      "status": 200
+    },
+    {
+      "corsOrigin": "https://parthdhote54.github.io",
+      "allowed": true,
+      "status": 200
+    },
+    {
+      "corsOrigin": "https://hostile.example",
+      "allowed": false,
+      "status": 403
+    },
+    {
+      "corsOrigin": "https://preview.parthdhote.pages.dev",
+      "allowed": false,
+      "status": 403
+    }
+  ],
+  "backendResume": "approved PDF hash matches",
+  "visualizationRecovery": "passed",
+  "codingSnapshotModal": "passed",
+  "contact": {
+    "status": 201,
+    "receiptId": "a2eeb770-8f62-4ae7-8515-eb03772dabb6",
+    "persisted": true,
+    "emailDelivered": false,
+    "databaseVerification": "Read-only JDBC query using portfolio_app found the receipt with RECEIVED status"
+  }
+}
