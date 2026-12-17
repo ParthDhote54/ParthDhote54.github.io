@@ -50,6 +50,9 @@ try {
     const origin = process.env.SITE_URL;
     if (origin) {
       const url = new URL(route, origin).href;
+      html = html
+        .replace(/<link rel="canonical"[^>]*\/?>/g, "")
+        .replace(/<meta property="og:url"[^>]*\/?>/g, "");
       html = html.replace(
         'content="/social.png"',
         `content="${new URL("/social.png", origin).href}"`,
