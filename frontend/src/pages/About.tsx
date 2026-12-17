@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Download } from "lucide-react";
-import { STATIC_RESUME_URL, api, apiUrl, portfolio } from "../services/content";
+import { STATIC_RESUME_URL, api, portfolio } from "../services/content";
 export default function About() {
   const resume = useQuery({
     queryKey: ["resume"],
@@ -73,15 +73,16 @@ export default function About() {
             <p className="eyebrow">RESUME & PROFESSIONAL LINKS</p>
             <h2>Keep the conversation going.</h2>
             <p>
-              {resume.data?.available || resume.isError
+              {resume.data?.available !== false
                 ? "Download my current resume."
                 : "My resume is available on request. Send me a note with the role you have in mind."}
             </p>
             <div className="article-links">
-              {resume.data?.available ? (
+              {resume.data?.available !== false ? (
                 <a
                   className="button primary"
-                  href={apiUrl(resume.data.downloadUrl)}
+                  href={STATIC_RESUME_URL}
+                  download="Parth-Dhote-Resume.pdf"
                 >
                   <Download size={16} /> Download resume
                 </a>

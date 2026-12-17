@@ -6,3 +6,7 @@ target/
 test-results/
 playwright-report/
 .local/
+.wrangler/
+.neon
+.env.local
+.neon

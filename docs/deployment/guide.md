@@ -80,9 +80,6 @@ Build an image tagged with each release commit before promotion. Preserve the pr
 The database bootstrap role is `portfolio`; the runtime role is `portfolio_app`. A fresh volume provisions the limited role through `docker/postgres-init.sh`. DB_PASSWORD is the application credential; POSTGRES_PASSWORD is the separate administrator credential. Do not change a populated volume’s passwords only by editing environment variables: PostgreSQL initialization runs once. Rotate credentials deliberately with SQL and update the relevant service secrets together.
 
 
-## Free-tier cloud deployment (GitHub Pages + Render + Neon)
+## Cloudflare + Render + Neon
 
-- **Frontend (GitHub Pages)**: Push to `ParthDhote54/ParthDhote54.github.io` (`main` or `master`). `.github/workflows/deploy-pages.yml` builds and prerenders all 8 routes (`dist/404.html` included for direct-link SPA fallback), sets `SITE_URL=https://parthdhote54.github.io`, and reads optional repository variable `VITE_API_BASE_URL` (for example `https://parth-portfolio-api.onrender.com`). All pages, project case studies, coding achievements, and static resume PDF (`/resume/Parth-Dhote-Resume.pdf`) work even when the backend is sleeping.
-- **Backend (Render free Docker web service)**: `render.yaml` deploys `backend/Dockerfile` with `PORT=10000`, `ALLOWED_ORIGIN=https://parthdhote54.github.io`, `API_DOCS_ENABLED=false`, and health check `/actuator/health`.
-- **Database (Neon free PostgreSQL)**: Create a Neon project, create a least-privilege `portfolio_app` role (or use Neon's connection role with Flyway), and configure `DB_URL` (`jdbc:postgresql://<neon-host>/<db>?sslmode=require`), `DB_USER`, and `DB_PASSWORD` in Render environment variables.
-- **Rollback**: Re-run a previous successful GitHub Actions Pages workflow or revert the commit (`git revert <sha>`) and push. On Render, roll back to the previous deploy from the Render dashboard.
+The current migration strategy and exact deployment commands are in [the Cloudflare deployment guide](cloudflare.md). The live GitHub Pages deployment is retained until the replacement has passed public verification.

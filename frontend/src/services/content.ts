@@ -26,6 +26,7 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   try {
     const response = await fetch(apiUrl(`/api/v1/${path}`), {
       ...options,
+      credentials: "omit",
       signal: options?.signal ?? controller.signal,
     });
     if (!response.ok) {
@@ -36,6 +37,15 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
       );
     }
     return (await response.json()) as T;
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new Error(
+        options?.method === "POST"
+          ? "The backend may be waking up. Receipt is unconfirmed; your message is still here. Please use email or check before submitting again."
+          : "The backend is taking longer to respond. Static content remains available.",
+      );
+    }
+    throw error;
   } finally {
     clearTimeout(timeout);
   }

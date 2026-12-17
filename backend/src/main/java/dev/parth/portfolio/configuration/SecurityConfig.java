@@ -1,5 +1,7 @@
 package dev.parth.portfolio.configuration;
 
+import java.net.URI;
+import java.util.Arrays;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.*;
@@ -14,7 +16,24 @@ public class SecurityConfig {
   SecurityFilterChain security(
       HttpSecurity http, @Value("${portfolio.allowed-origin}") String origin) throws Exception {
     var cors = new CorsConfiguration();
-    cors.setAllowedOrigins(List.of(origin));
+    // Exact origins allow old and new frontends during a reversible cutover.
+    // Never accept wildcard preview domains or credential-bearing URLs.
+    var origins = Arrays.stream(origin.split(",")).map(String::strip).distinct().toList();
+    for (String candidate : origins) {
+      var uri = URI.create(candidate);
+      if (uri.getHost() == null
+          || uri.getUserInfo() != null
+          || uri.getQuery() != null
+          || uri.getFragment() != null
+          || (uri.getPath() != null && !uri.getPath().isEmpty())
+          || !("https".equals(uri.getScheme())
+              || ("http".equals(uri.getScheme())
+                  && List.of("localhost", "127.0.0.1").contains(uri.getHost())))) {
+        throw new IllegalArgumentException(
+            "ALLOWED_ORIGIN must contain exact HTTPS origins (HTTP only for loopback)");
+      }
+    }
+    cors.setAllowedOrigins(origins);
     cors.setAllowedMethods(List.of("GET", "POST", "OPTIONS"));
     cors.setAllowedHeaders(List.of("Content-Type"));
     cors.setAllowCredentials(false);

@@ -10,7 +10,7 @@ services:
       - key: PORT
         value: "10000"
       - key: ALLOWED_ORIGIN
-        value: https://parthdhote54.github.io
+        sync: false
       - key: API_DOCS_ENABLED
         value: "false"
       - key: DB_URL
@@ -18,4 +18,10 @@ services:
       - key: DB_USER
         sync: false
       - key: DB_PASSWORD
+        sync: false
+      - key: MIGRATION_DB_URL
+        sync: false
+      - key: MIGRATION_DB_USER
+        sync: false
+      - key: MIGRATION_DB_PASSWORD
         sync: false

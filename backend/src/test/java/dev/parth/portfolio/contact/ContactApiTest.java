@@ -15,7 +15,10 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-@WebMvcTest(ContactApi.class)
+@WebMvcTest(
+    value = ContactApi.class,
+    properties =
+        "portfolio.allowed-origin=https://parthdhote54.github.io,https://parthdhote.pages.dev")
 @Import({SecurityConfig.class, ProblemHandler.class, RequestLimitFilter.class})
 class ContactApiTest {
   @Autowired MockMvc mvc;
@@ -63,5 +66,32 @@ class ContactApiTest {
                 .contentType("application/json")
                 .content(body))
         .andExpect(status().isForbidden());
+  }
+
+  @Test
+  void migrationAllowsOnlyExactOldAndNewFrontendOrigins() throws Exception {
+    for (String origin :
+        new String[] {"https://parthdhote54.github.io", "https://parthdhote.pages.dev"}) {
+      mvc.perform(
+              options("/api/v1/contact")
+                  .header("Origin", origin)
+                  .header("Access-Control-Request-Method", "POST")
+                  .header("Access-Control-Request-Headers", "Content-Type"))
+          .andExpect(status().isOk())
+          .andExpect(header().string("Access-Control-Allow-Origin", origin))
+          .andExpect(header().doesNotExist("Access-Control-Allow-Credentials"));
+    }
+    for (String origin :
+        new String[] {
+          "https://preview.parthdhote.pages.dev",
+          "https://parthdhote.pages.dev.evil.example",
+          "https://untrusted.pages.dev"
+        }) {
+      mvc.perform(
+              options("/api/v1/contact")
+                  .header("Origin", origin)
+                  .header("Access-Control-Request-Method", "POST"))
+          .andExpect(status().isForbidden());
+    }
   }
 }
