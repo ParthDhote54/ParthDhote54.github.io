@@ -1,0 +1,20 @@
+{
+  "backendTests": 13,
+  "frontendComponentTests": 3,
+  "playwrightTests": 6,
+  "responsiveChecks": 43,
+  "axeScans": 28,
+  "axeViolations": 0,
+  "publicDeployment": false,
+  "resumeVersion": "2026-12-03",
+  "resumeSha256": "8eee458953c09b6e9fdcd5c0723f010a6cc1e16be149257218111e42fff13dc1",
+  "lighthouseFinal": {
+    "performance": 92,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcpSeconds": 2.6,
+    "tbtMs": 260,
+    "cls": 0
+  }
+}

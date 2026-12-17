@@ -1,0 +1,637 @@
+{
+  "profile": {
+    "name": "Parth Dilip Dhote",
+    "shortName": "Parth Dhote",
+    "education": "B.Tech \u00b7 Computer Science & Engineering",
+    "institution": "IIIT Bhopal",
+    "graduation": "May 2027 (expected)",
+    "email": "parthdhote54@gmail.com",
+    "github": "https://github.com/ParthDhote54",
+    "linkedin": "https://www.linkedin.com/in/parth-dhote-20aa6528b/",
+    "resume": {
+      "version": "2026-12-03",
+      "filename": "Parth-Dhote-FDE-Backend-2026-12-03.pdf",
+      "downloadUrl": "/api/v1/resume/download"
+    }
+  },
+  "projects": [
+    {
+      "slug": "reconguard-ai",
+      "number": "01",
+      "name": "ReconGuard AI",
+      "category": "FINANCIAL SYSTEMS",
+      "tagline": "When the numbers match, but the system doesn\u2019t.",
+      "summary": "Financial reconciliation with exact decimals, independent approvals, and recoverable accounting operations.",
+      "contribution": "Corrected precision loss, premature reversal balance release, and late duplicate matching.",
+      "result": "36 \u2192 39 / 39",
+      "resultLabel": "Frozen financial challenge \u00b7 synthetic fixture",
+      "stack": ["Java 21", "Spring Boot", "PostgreSQL", "FastAPI", "React"],
+      "image": "/media/reconguard.webp",
+      "imageAlt": "Real ReconGuard synthetic reconciliation workspace with payment outcomes and approval states",
+      "repository": "https://github.com/ParthDhote54/ReconGuard-AI",
+      "evidence": "/evidence/reconguard-claims.md",
+      "nodes": [
+        "CSV / XLSX intake",
+        "Reconciliation engine",
+        "Independent approval",
+        "Transactional outbox",
+        "Accounting simulator"
+      ],
+      "sections": [
+        {
+          "title": "Executive summary",
+          "text": "An independent ERP reconciliation project that treats a proposed match, an approved allocation, and a confirmed accounting receipt as separate states. Built on inherited VerifiAI foundations; the financial workflow and reliability work are distinct additions."
+        },
+        {
+          "title": "Business problem",
+          "text": "Finance teams need to reconcile statements and invoices without releasing funds twice, losing corrections, or silently rounding source amounts. This project explores that workflow with synthetic organizations and an accounting simulator."
+        },
+        {
+          "title": "Why this is difficult",
+          "text": "A matching total is insufficient. An invoice can arrive twice, a reversal can be approved before accounting confirms it, and a network acknowledgement can disappear after a successful posting."
+        },
+        {
+          "title": "Requirements and constraints",
+          "text": "Preserve original evidence, exact currency precision, tenant ownership, separate analyst and approver authority, source versions, and traceable receipts. External integration is a simulator, not a production ERP."
+        },
+        {
+          "title": "System architecture",
+          "text": "React presents the workflow. Spring owns deterministic decisions, allocations, approvals and the outbox in PostgreSQL. FastAPI assists intake and retrieval. Outbox workers call an independently committed accounting simulator."
+        },
+        {
+          "title": "Technology selection",
+          "text": "Java BigDecimal, Python Decimal and PostgreSQL numeric preserve financial authority. Decimal strings cross service boundaries. PostgreSQL provides transaction and row-lock boundaries instead of an additional message broker."
+        },
+        {
+          "title": "Data flow",
+          "text": "Import evidence \u2192 normalize references \u2192 propose allocation \u2192 analyst submission \u2192 independent approval \u2192 immutable posting payload \u2192 receipt verification. Each step retains the source versions used."
+        },
+        {
+          "title": "Key engineering decisions",
+          "text": "XLSX intake uses stored decimal literals. Approval rechecks source versions and duplicate invoice references. Reversals keep balances reserved until a verified compensating receipt is recorded."
+        },
+        {
+          "title": "Failure scenarios",
+          "text": "A late duplicate invalidates an automatic proposal. Stale approvals are rejected. A lost acknowledgement is recovered through receipt lookup. Two workers must not create duplicate simulator postings."
+        },
+        {
+          "title": "Solutions and trade-offs",
+          "text": "Short leases and SKIP LOCKED separate database claims from network calls. Receipt and payload digests establish confirmation. Duplicate checking is bounded by the documented counterparty, currency, direction and date scope."
+        },
+        {
+          "title": "Validation methodology",
+          "text": "The local audit compared the same frozen fixture before and after corrections. Original financial outcomes, release checks, tenant isolation and recovery drills were evaluated separately."
+        },
+        {
+          "title": "Verified results",
+          "text": "The frozen financial challenge improved from 36/39 to 39/39. The package records 10/10 original outcomes and 11/11 clean release checks. Controlled two-worker recovery recorded zero duplicate simulator postings. These are distinct synthetic tests, not production accuracy."
+        },
+        {
+          "title": "Screenshots and demonstrations",
+          "text": "The screenshot below is an actual capture of the synthetic reconciliation workspace. It is not an illustration or a live production connection."
+        },
+        {
+          "title": "Limitations",
+          "text": "No verified customer deployment or production ERP adapter. Recovery guarantees depend on the remote adapter honoring receipt lookup and idempotency. The public source and captioned recorded demo are linked above; both describe a synthetic local demonstration."
+        },
+        {
+          "title": "Future improvements",
+          "text": "Exercise a real adapter contract, expand adversarial financial fixtures, and validate operational recovery thresholds before any production use."
+        },
+        {
+          "title": "Source and evidence",
+          "text": "The public repository includes architecture, frozen audit evidence, release validation and a captioned demonstration. The bundled claim-validation report identifies fixture scope, source checks and claim boundaries."
+        }
+      ],
+      "demo": "https://github.com/ParthDhote54/ReconGuard-AI/blob/main/docs/media/reconguard-demo.mp4",
+      "imageWidth": 1440,
+      "imageHeight": 900
+    },
+    {
+      "slug": "verifiai",
+      "number": "02",
+      "name": "VerifiAI",
+      "category": "APPLIED AI / EVALUATION",
+      "tagline": "A relevant answer is not always a valid one.",
+      "summary": "Semantic retrieval meets deterministic eligibility, versioned preferences, and explanations you can trace.",
+      "contribution": "Separated ranking from eligibility and corrected fresh preference and decision failures.",
+      "result": "110 / 110",
+      "resultLabel": "Frozen critical validations \u00b7 synthetic scenarios",
+      "stack": ["Spring Boot", "FastAPI", "pgvector", "PostgreSQL", "React"],
+      "image": "/media/verifiai.webp",
+      "imageAlt": "Real VerifiAI decision inspector showing a rejected synthetic job and source-backed constraints",
+      "repository": "https://github.com/ParthDhote54/VerifiAI",
+      "evidence": "/evidence/verifiai-audit.md",
+      "nodes": [
+        "Versioned preferences",
+        "Semantic retrieval",
+        "Eligibility evaluation",
+        "Evidence validation",
+        "Decision snapshot"
+      ],
+      "sections": [
+        {
+          "title": "Executive summary",
+          "text": "VerifiAI explores recommendation reliability: semantic relevance proposes candidates, while typed business constraints and recorded evidence determine whether they are eligible. The catalogue and evaluation personas are synthetic."
+        },
+        {
+          "title": "Business problem",
+          "text": "A recommendation that ignores a mandatory location, experience or compensation requirement can waste a candidate\u2019s time. The product makes those constraints visible and keeps a replayable record of why an opportunity was accepted or rejected."
+        },
+        {
+          "title": "Why this is difficult",
+          "text": "Semantic similarity does not prove eligibility. Compensation periods and pay kinds differ; an unknown fact must remain unknown. Preference edits must not rewrite the rules behind an old decision."
+        },
+        {
+          "title": "Requirements and constraints",
+          "text": "Version preference changes, preserve exact listing snapshots, distinguish mandatory from flexible rules, reject unsupported explanations, and isolate account-owned records. Local retrieval is bounded to the documented catalogue size."
+        },
+        {
+          "title": "System architecture",
+          "text": "Spring Boot owns candidate state, final eligibility and historical snapshots. FastAPI proposes structured edits and performs semantic retrieval. PostgreSQL schemas have separate owners; pgvector stores embeddings. React exposes the decision and evaluation views."
+        },
+        {
+          "title": "Technology selection",
+          "text": "pgvector supports exact cosine search without separate vector infrastructure. FastAPI hosts Python model tooling. Java owns authoritative business decisions so model-generated proposals cannot directly update business state."
+        },
+        {
+          "title": "Data flow",
+          "text": "Conversation \u2192 proposed edit \u2192 exact-version validation \u2192 saved preferences \u2192 ranked retrieval \u2192 deterministic checks \u2192 evidence-backed explanation \u2192 persisted decision snapshot."
+        },
+        {
+          "title": "Key engineering decisions",
+          "text": "Preference writes require the exact current version. INR amounts retain pay kind and period. Explanations link to facts in the precise catalogue version used by a run. Historical replay keeps the original evidence."
+        },
+        {
+          "title": "Failure scenarios",
+          "text": "Ambiguous edits preserve state. Mandatory mismatches are rejected. Missing stipend evidence remains unresolved. Tampered explanation evidence fails validation. A cold embedding index previously exceeded the Spring read timeout."
+        },
+        {
+          "title": "Solutions and trade-offs",
+          "text": "Corrective work added model warming and complete-run comparisons. Incomplete benchmark reports no longer establish regression baselines. A deterministic demo grammar makes replay reproducible but does not establish free-form LLM quality."
+        },
+        {
+          "title": "Validation methodology",
+          "text": "The audit replayed frozen suites on a fresh database and added 19 independent preference and decision challenges. Held-out retrieval used 14 synthetic profiles, K=10, warm-up and three measured repetitions."
+        },
+        {
+          "title": "Verified results",
+          "text": "110/110 frozen critical checks passed. Fresh independent preference and decision challenges improved from 11/19 to 19/19. The audit also records 53 template claims and 14 combined tamper probes. Held-out P@10 was 27.86% keyword versus 28.57% hybrid: a small fixture-specific gain, not a general superiority claim."
+        },
+        {
+          "title": "Screenshots and demonstrations",
+          "text": "The actual decision inspector shows a synthetic role rejected for minimum experience despite other matching fields. The screenshot captures the saved source evidence and preference version."
+        },
+        {
+          "title": "Limitations",
+          "text": "Synthetic catalogue, small held-out sample, and a deterministic preference grammar in demo mode. Live model quality and hosted production behavior remain unverified. The original audit identified release security and identity gates; the portfolio does not imply those were resolved."
+        },
+        {
+          "title": "Future improvements",
+          "text": "Broaden independent labels, evaluate extraction against realistic conversations, and reassess production security and identity gates before release."
+        },
+        {
+          "title": "Source and evidence",
+          "text": "The bundled before-and-after audit and benchmark reproduction report preserve counts, the cold-start failure and the exact scope of measured improvements."
+        }
+      ],
+      "demo": "https://github.com/ParthDhote54/VerifiAI/blob/main/docs/screenshots/verifiai-demo.mp4",
+      "imageWidth": 1440,
+      "imageHeight": 1000
+    },
+    {
+      "slug": "webhook-reliability",
+      "number": "03",
+      "name": "Webhook reliability",
+      "category": "PAYMENTS / DISTRIBUTED SYSTEMS",
+      "tagline": "Acknowledge the event. Keep the promise.",
+      "summary": "Durable Stripe Checkout event acceptance and recoverable fulfillment, backed by PostgreSQL.",
+      "contribution": "Atomic inbox and task persistence, bounded retries, and worker ownership checks.",
+      "result": "1 \u2192 1",
+      "resultLabel": "Entitlement rows before / after sandbox redelivery",
+      "stack": [
+        "Java 21",
+        "Spring Boot",
+        "PostgreSQL",
+        "db-scheduler",
+        "Stripe sandbox"
+      ],
+      "image": "/media/webhook.webp",
+      "imageAlt": "Actual sandbox SQL outcome capture showing one entitlement and one inbox row before and after event redelivery",
+      "repository": "https://github.com/ParthDhote54/stripe-inbox-spring-boot-starter",
+      "evidence": "/evidence/webhook-guarantees.md",
+      "nodes": [
+        "Verify signature",
+        "TX: inbox + task",
+        "Commit \u2192 acknowledge",
+        "Worker claims task",
+        "TX: entitlement"
+      ],
+      "sections": [
+        {
+          "title": "Executive summary",
+          "text": "An independent Spring Boot starter for durable event acceptance and recoverable Stripe Checkout fulfillment. It uses Stripe sandbox evidence and has no Stripe affiliation or endorsement."
+        },
+        {
+          "title": "Business problem",
+          "text": "Checkout completion is a business operation that must survive repeated events, process crashes and uncertain network outcomes. Returning HTTP 200 before durable handoff can leave paid orders unfinished."
+        },
+        {
+          "title": "Why this is difficult",
+          "text": "Provider event identity is different from Checkout Session identity. Multiple events can refer to one purchase. A worker can lose ownership during remote retrieval, and stale recovery callbacks can race with a new owner."
+        },
+        {
+          "title": "Requirements and constraints",
+          "text": "Verify signatures on bounded payloads, persist before acknowledgement, atomically schedule work, bound business attempts, and enforce one database entitlement per Session. External side effects need their own idempotency contract."
+        },
+        {
+          "title": "System architecture",
+          "text": "Ingress verifies and classifies events, then writes inbox identity and db-scheduler task in one PostgreSQL transaction. Workers claim briefly, retrieve authoritative Checkout state outside a database transaction, and fulfill in another transaction."
+        },
+        {
+          "title": "Technology selection",
+          "text": "PostgreSQL uniqueness establishes provider-event and business identities. db-scheduler participates in the same physical transaction, avoiding a database-to-broker handoff gap. The official Stripe SDK verifies signatures and retrieves state."
+        },
+        {
+          "title": "Data flow",
+          "text": "Signed event \u2192 classification \u2192 transactional inbox plus task \u2192 commit \u2192 acknowledgement \u2192 worker reservation \u2192 Stripe retrieval \u2192 merchant validation \u2192 entitlement and inbox completion."
+        },
+        {
+          "title": "Key engineering decisions",
+          "text": "Provider identity combines account, live mode and event ID. Entitlement uniqueness uses Checkout Session. The worker validates order references, customer, mode, amount, currency and payment state. Recovery checks current ownership."
+        },
+        {
+          "title": "Failure scenarios",
+          "text": "Duplicate delivery returns stored identity without another enqueue. Transaction rollback must leave neither inbox nor task. Worker crashes trigger recovery. Stale attempts cannot complete a newer owner\u2019s work."
+        },
+        {
+          "title": "Solutions and trade-offs",
+          "text": "Retries have eight total committed reservations by default with equal jitter, exponential delay and a cap. Terminal DEAD outcomes require operational handoff. Cleanup retries do not admit extra business attempts. Reconciliation is not implemented."
+        },
+        {
+          "title": "Validation methodology",
+          "text": "Real PostgreSQL integration tests cover rollback, concurrent triggers, stale attempts, recovery and restart. Child-JVM termination exercises selected durable boundaries. A sanitized sandbox capture compares database state before and after redelivery."
+        },
+        {
+          "title": "Verified results",
+          "text": "The supplied sandbox evidence records one inbox row, one processing attempt and one entitlement before and after resending the same event, with no remaining task. This demonstrates that drill; it does not prove exactly-once execution or all possible failure modes."
+        },
+        {
+          "title": "Screenshots and demonstrations",
+          "text": "The supplied capture below records actual SQL assertions from the isolated sandbox redelivery exercise. It contains no credentials or customer payloads."
+        },
+        {
+          "title": "Limitations",
+          "text": "Independent starter and sample contract, not a complete payments product. Guest Checkout, subscription lifecycle and general reconciliation are outside scope. A unique database row does not prevent duplicate remote effects."
+        },
+        {
+          "title": "Future improvements",
+          "text": "Expand fault coverage, define operational recovery objectives, rehearse upgrades and exclusive worker transitions, and review external fulfillment contracts."
+        },
+        {
+          "title": "Source and evidence",
+          "text": "The public repository includes architecture, guarantees, claim-to-test mappings, release validation and ownership reviews. Inspect source before adopting the starter."
+        }
+      ],
+      "demo": null,
+      "imageWidth": 1784,
+      "imageHeight": 792
+    }
+  ],
+  "skills": [
+    {
+      "name": "Backend engineering",
+      "description": "Clear boundaries. Explicit contracts. Correct transactions.",
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "Bean Validation",
+        "JPA"
+      ],
+      "project": "webhook-reliability",
+      "proof": "Atomic inbox acceptance and task scheduling"
+    },
+    {
+      "name": "Data & consistency",
+      "description": "Make invalid states difficult to persist.",
+      "technologies": [
+        "PostgreSQL",
+        "SQL",
+        "Flyway",
+        "Row locking",
+        "BigDecimal"
+      ],
+      "project": "reconguard-ai",
+      "proof": "Exact decimals, allocation locks and receipt verification"
+    },
+    {
+      "name": "Applied AI",
+      "description": "Separate a plausible answer from a justified decision.",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "pgvector",
+        "Semantic retrieval",
+        "Evaluation"
+      ],
+      "project": "verifiai",
+      "proof": "Deterministic eligibility and versioned evidence"
+    },
+    {
+      "name": "Reliability & testing",
+      "description": "Test the boundary where a process can fail.",
+      "technologies": [
+        "Idempotency",
+        "Retries",
+        "JUnit",
+        "Testcontainers",
+        "Recovery"
+      ],
+      "project": "webhook-reliability",
+      "proof": "Crash recovery, concurrency and stale owner regression tests"
+    },
+    {
+      "name": "Frontend engineering",
+      "description": "Expose system state so people can make informed decisions.",
+      "technologies": ["React", "TypeScript", "Vite", "Accessible forms"],
+      "project": "verifiai",
+      "proof": "Decision inspector and evaluation dashboard"
+    },
+    {
+      "name": "Development practices",
+      "description": "Keep changes reproducible and reviewable.",
+      "technologies": ["Git", "Docker", "CI", "Automated tests"],
+      "project": "reconguard-ai",
+      "proof": "Frozen fixtures and documented release checks"
+    }
+  ],
+  "opensource": {
+    "status": "open",
+    "checkedAt": "2026-12-16",
+    "url": "https://github.com/kagkarlsson/db-scheduler/pull/976"
+  },
+  "coding": {
+    "snapshot": {
+      "title": "Codolio 2026 Rewind",
+      "source": "Candidate's Codolio profile snapshot",
+      "username": "ykwJND24",
+      "profileUrl": "https://codolio.com/profile/ykwJND24",
+      "snapshotYear": 2026,
+      "capturedAt": "2026-12-17",
+      "scopeNote": "Year-to-date snapshot captured Dec 17, 2026; not a live feed or completed calendar-year record.",
+      "evidenceImage": "/media/codolio-rewind-2026.webp",
+      "evidenceFullImage": "/media/codolio-rewind-2026.png",
+      "evidenceWidth": 1454,
+      "evidenceHeight": 556,
+      "evidenceAlt": "Codolio 2026 Rewind snapshot for Parth Dhote (@ykwJND24) showing C-Score 786, Top 4% Codolio rank, 311 active days, 206 day streak, Saturday power day, September 17 peak with 56 submissions, 16 contests across platforms, +265 Codeforces rating points, 120 GitHub contributions, 2,202 LeetCode submissions, 12 badges, Challenger personality, and M-R-C-A coding DNA.",
+      "heatmapImage": "/media/codolio-heatmap-2026.webp",
+      "heatmapWidth": 621,
+      "heatmapHeight": 108,
+      "heatmapAlt": "Authentic 7-row activity heatmap extracted from Parth Dhote's Codolio 2026 Rewind snapshot showing 311 active days and a 206-day streak."
+    },
+    "metrics": [
+      {
+        "id": "codolio-rank",
+        "source": "Codolio 2026 Rewind",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "codolioRank",
+        "displayLabel": "Codolio ranking",
+        "numericValue": 4,
+        "displayValue": "Top 4%",
+        "unit": "percentile",
+        "scope": "Codolio platform ranking in the 2026 Rewind snapshot, not a global competitive programming rank.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://codolio.com/profile/ykwJND24",
+        "verificationStatus": "snapshot-verified"
+      },
+      {
+        "id": "codolio-c-score",
+        "source": "Codolio 2026 Rewind",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "codolioScore",
+        "displayLabel": "Codolio C-Score",
+        "numericValue": 786,
+        "displayValue": "786",
+        "unit": "points",
+        "scope": "Composite Codolio score shown in the 2026 Rewind snapshot.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://codolio.com/profile/ykwJND24",
+        "verificationStatus": "snapshot-verified"
+      },
+      {
+        "id": "active-days",
+        "source": "Codolio 2026 Rewind",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "activeDays",
+        "displayLabel": "Active days",
+        "numericValue": 311,
+        "displayValue": "311",
+        "unit": "days",
+        "scope": "Active days across connected platforms up to the Dec 17, 2026 snapshot.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://codolio.com/profile/ykwJND24",
+        "verificationStatus": "snapshot-verified"
+      },
+      {
+        "id": "day-streak",
+        "source": "Codolio 2026 Rewind",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "dayStreak",
+        "displayLabel": "Day streak",
+        "numericValue": 206,
+        "displayValue": "206",
+        "unit": "days",
+        "scope": "Displayed day streak in the Codolio 2026 Rewind snapshot.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://codolio.com/profile/ykwJND24",
+        "verificationStatus": "snapshot-verified"
+      },
+      {
+        "id": "power-day",
+        "source": "Codolio 2026 Rewind",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "powerDay",
+        "displayLabel": "Power day",
+        "numericValue": 6,
+        "displayValue": "Saturday",
+        "unit": "weekday",
+        "scope": "Most active weekday reported as 'Sat' in the 2026 Rewind snapshot.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://codolio.com/profile/ykwJND24",
+        "verificationStatus": "snapshot-verified"
+      },
+      {
+        "id": "peak-day",
+        "source": "Codolio 2026 Rewind",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "peakDaySubmissions",
+        "displayLabel": "Peak day · September 17",
+        "numericValue": 56,
+        "displayValue": "56",
+        "unit": "submissions",
+        "scope": "Single-day peak submission count reported as 'SEP 17 · 56 submissions'.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://codolio.com/profile/ykwJND24",
+        "verificationStatus": "snapshot-verified"
+      },
+      {
+        "id": "contests-total",
+        "source": "Codolio 2026 Rewind",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "contestsTotal",
+        "displayLabel": "Contests across platforms",
+        "numericValue": 16,
+        "displayValue": "16",
+        "unit": "contests",
+        "scope": "Contests across connected platforms reported in the 2026 Rewind snapshot.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://codolio.com/profile/ykwJND24",
+        "verificationStatus": "snapshot-verified"
+      },
+      {
+        "id": "codeforces-growth",
+        "source": "Codolio 2026 Rewind & Codeforces API",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "codeforcesGrowth",
+        "displayLabel": "Codeforces rating growth",
+        "numericValue": 265,
+        "displayValue": "+265",
+        "unit": "rating points",
+        "scope": "2026 rating-point growth (1194 → 1459), not peak or current rating.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://codeforces.com/profile/parthdhote54",
+        "verificationStatus": "api-and-snapshot-verified"
+      },
+      {
+        "id": "github-contributions",
+        "source": "Codolio 2026 Rewind",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "githubContributions",
+        "displayLabel": "GitHub contributions",
+        "numericValue": 120,
+        "displayValue": "120",
+        "unit": "contributions",
+        "scope": "GitHub contributions reported in the Codolio 2026 Rewind snapshot, not commits.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://github.com/ParthDhote54",
+        "verificationStatus": "snapshot-verified"
+      },
+      {
+        "id": "leetcode-submissions",
+        "source": "Codolio 2026 Rewind",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "leetcodeSubmissions",
+        "displayLabel": "LeetCode submissions",
+        "numericValue": 2202,
+        "displayValue": "2,202",
+        "unit": "submissions",
+        "scope": "Most active platform (#1 Platform) submissions, not unique problems solved.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://leetcode.com/u/ParthDhote/",
+        "verificationStatus": "snapshot-verified"
+      },
+      {
+        "id": "badges-earned",
+        "source": "Codolio 2026 Rewind",
+        "snapshotYear": 2026,
+        "capturedAt": "2026-12-17",
+        "metricKey": "badgesEarned",
+        "displayLabel": "Badges earned",
+        "numericValue": 12,
+        "displayValue": "12",
+        "unit": "badges",
+        "scope": "Platform badges shown in the Codolio 2026 Rewind snapshot.",
+        "evidenceReference": "codolio-rewind-2026",
+        "verifiedProfileUrl": "https://codolio.com/profile/ykwJND24",
+        "verificationStatus": "snapshot-verified"
+      }
+    ],
+    "descriptors": {
+      "source": "Codolio-generated descriptors (2026 Rewind snapshot), not independently assessed personality traits.",
+      "personality": "Challenger",
+      "personalityTag": "CP · CONTESTS",
+      "dnaCode": "M · R · C · A",
+      "dnaTraits": [
+        { "code": "M", "label": "Marathoner" },
+        { "code": "R", "label": "Ritualist" },
+        { "code": "C", "label": "Competitor" },
+        { "code": "A", "label": "Algorithmist" }
+      ]
+    },
+    "connectedPlatforms": [
+      "Codeforces",
+      "LeetCode",
+      "GitHub",
+      "GeeksforGeeks",
+      "CodeChef",
+      "HackerRank",
+      "Code360"
+    ],
+    "profiles": [
+      {
+        "platform": "Codolio",
+        "handle": "@ykwJND24",
+        "url": "https://codolio.com/profile/ykwJND24",
+        "note": "Aggregated 2026 Rewind snapshot · Top 4% · C-Score 786"
+      },
+      {
+        "platform": "Codeforces",
+        "handle": "parthdhote54",
+        "url": "https://codeforces.com/profile/parthdhote54",
+        "note": "Specialist · Peak rating 1459 · +265 pts in 2026"
+      },
+      {
+        "platform": "LeetCode",
+        "handle": "ParthDhote",
+        "url": "https://leetcode.com/u/ParthDhote/",
+        "note": "#1 Platform in 2026 Rewind · 2,202 submissions"
+      },
+      {
+        "platform": "GitHub",
+        "handle": "ParthDhote54",
+        "url": "https://github.com/ParthDhote54",
+        "note": "120 contributions in 2026 Rewind · Engineering repositories"
+      }
+    ],
+    "codeforces": {
+      "handle": "parthdhote54",
+      "profileUrl": "https://codeforces.com/profile/parthdhote54",
+      "rank": "Specialist",
+      "currentRating": 1459,
+      "peakRating": 1459,
+      "growth2026": 265,
+      "baseline2025Rating": 1194,
+      "verifiedAt": "2026-12-17",
+      "source": "Codeforces official API (user.info & user.rating)",
+      "contests": [
+        { "contestId": 2113, "contestName": "Codeforces Round 1031 (Div. 2)", "date": "2025-06-15", "rank": 9710, "oldRating": 0, "newRating": 360, "delta": 360, "is2026": false },
+        { "contestId": 2133, "contestName": "Codeforces Round 1044 (Div. 2)", "date": "2025-08-24", "rank": 11982, "oldRating": 360, "newRating": 651, "delta": 291, "is2026": false },
+        { "contestId": 2134, "contestName": "Codeforces Round 1045 (Div. 2)", "date": "2025-08-26", "rank": 15913, "oldRating": 651, "newRating": 784, "delta": 133, "is2026": false },
+        { "contestId": 2136, "contestName": "Codeforces Round 1046 (Div. 2)", "date": "2025-08-28", "rank": 10948, "oldRating": 784, "newRating": 902, "delta": 118, "is2026": false },
+        { "contestId": 2148, "contestName": "Codeforces Round 1050 (Div. 4)", "date": "2025-09-13", "rank": 4002, "oldRating": 902, "newRating": 1066, "delta": 164, "is2026": false },
+        { "contestId": 2144, "contestName": "Educational Codeforces Round 182 (Rated for Div. 2)", "date": "2025-09-15", "rank": 10372, "oldRating": 1066, "newRating": 1073, "delta": 7, "is2026": false },
+        { "contestId": 2147, "contestName": "Codeforces Global Round 29 (Div. 1 + Div. 2)", "date": "2025-09-20", "rank": 7305, "oldRating": 1073, "newRating": 1092, "delta": 19, "is2026": false },
+        { "contestId": 2146, "contestName": "Codeforces Round 1052 (Div. 2)", "date": "2025-09-21", "rank": 9737, "oldRating": 1092, "newRating": 1038, "delta": -54, "is2026": false },
+        { "contestId": 2149, "contestName": "Codeforces Round 1054 (Div. 3)", "date": "2025-09-25", "rank": 8255, "oldRating": 1038, "newRating": 1055, "delta": 17, "is2026": false },
+        { "contestId": 2152, "contestName": "Squarepoint Challenge (Codeforces Round 1055, Div. 1 + Div. 2)", "date": "2025-10-03", "rank": 11040, "oldRating": 1055, "newRating": 1005, "delta": -50, "is2026": false },
+        { "contestId": 2154, "contestName": "Codeforces Round 1060 (Div. 2)", "date": "2025-10-19", "rank": 3805, "oldRating": 1005, "newRating": 1133, "delta": 128, "is2026": false },
+        { "contestId": 2156, "contestName": "Codeforces Round 1061 (Div. 2)", "date": "2025-10-24", "rank": 4886, "oldRating": 1133, "newRating": 1198, "delta": 65, "is2026": false },
+        { "contestId": 2167, "contestName": "Codeforces Round 1062 (Div. 4)", "date": "2025-10-28", "rank": 5037, "oldRating": 1198, "newRating": 1219, "delta": 21, "is2026": false },
+        { "contestId": 2173, "contestName": "Codeforces Round 1068 (Div. 2)", "date": "2025-12-05", "rank": 7911, "oldRating": 1219, "newRating": 1194, "delta": -25, "is2026": false },
+        { "contestId": 2218, "contestName": "Codeforces Round 1090 (Div. 4)", "date": "2026-04-04", "rank": 4681, "oldRating": 1194, "newRating": 1209, "delta": 15, "is2026": true },
+        { "contestId": 2217, "contestName": "Codeforces Round 1091 (Div. 2) and CodeCraft 26", "date": "2026-04-07", "rank": 428, "oldRating": 1209, "newRating": 1459, "delta": 250, "is2026": true }
+      ]
+    }
+  }
+}

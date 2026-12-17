@@ -1,0 +1,92 @@
+{
+  "verifiedAt": "2026-12-16T16:37:06.196Z",
+  "baseURL": "http://localhost:8088",
+  "checks": [
+    {
+      "path": "/api/v1/profile",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/projects",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/skills",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/open-source",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/resume",
+      "status": 200
+    },
+    {
+      "path": "/actuator/health",
+      "status": 200
+    },
+    {
+      "path": "/actuator/env",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/resume/download",
+      "status": 200,
+      "approvedSha256": "8eee458953c09b6e9fdcd5c0723f010a6cc1e16be149257218111e42fff13dc1"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Software Engineer � Parth Dhote"
+    },
+    {
+      "path": "/work/reconguard-ai",
+      "status": 200,
+      "title": "ReconGuard AI � Parth Dhote"
+    },
+    {
+      "path": "/work/verifiai",
+      "status": 200,
+      "title": "VerifiAI � Parth Dhote"
+    },
+    {
+      "path": "/work/webhook-reliability",
+      "status": 200,
+      "title": "Webhook reliability � Parth Dhote"
+    },
+    {
+      "path": "/engineering",
+      "status": 200,
+      "title": "Engineering � Parth Dhote"
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "title": "About � Parth Dhote"
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "title": "Contact � Parth Dhote"
+    },
+    {
+      "path": "/contact",
+      "browserSubmission": "saved",
+      "themeInteraction": "passed"
+    },
+    {
+      "path": "/contact",
+      "noJavaScriptPrivacyGuard": "passed",
+      "contactStatus": 201,
+      "emailDelivered": false
+    },
+    {
+      "path": "/about#resume",
+      "browserResumeDownload": "passed",
+      "filename": "Parth-Dhote-Resume.pdf"
+    }
+  ],
+  "runtimeErrors": [],
+  "scope": "Local Docker Compose deployment only; no public publication"
+}

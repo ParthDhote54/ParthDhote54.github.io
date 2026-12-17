@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: parth-portfolio-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: ALLOWED_ORIGIN
+        value: https://parthdhote54.github.io
+      - key: API_DOCS_ENABLED
+        value: "false"
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

@@ -1,0 +1,1 @@
+Fresh isolated PostgreSQL initialization passed: portfolio_app|f|f|f|f

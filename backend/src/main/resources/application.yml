@@ -1,0 +1,34 @@
+spring:
+  application.name: engineering-portfolio
+  autoconfigure.exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55432/portfolio}
+    username: ${DB_USER:portfolio_app}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  mvc.problemdetails.enabled: true
+  jackson.deserialization.fail-on-unknown-properties: true
+server:
+  forward-headers-strategy: native
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:${SERVER_PORT:18081}}
+  error:
+    include-message: never
+    include-stacktrace: never
+  max-http-request-header-size: 16KB
+  tomcat.max-http-form-post-size: 16KB
+management:
+  endpoints.web.exposure.include: health
+  endpoint.health.show-details: never
+springdoc:
+  api-docs.enabled: ${API_DOCS_ENABLED:false}
+  swagger-ui.enabled: ${API_DOCS_ENABLED:false}
+portfolio:
+  allowed-origin: ${ALLOWED_ORIGIN:http://127.0.0.1:5173}
+  resume-path: ${RESUME_PATH:}
+logging.structured.format.console: ecs

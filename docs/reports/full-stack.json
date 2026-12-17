@@ -1,0 +1,11 @@
+{
+  "status": 201,
+  "body": {
+    "id": "08203fff-9428-40e1-9e8f-1b80d22aa119",
+    "message": "Message saved. Email notifications are not configured. For a time-sensitive reply, use the email link.",
+    "emailDelivered": false,
+    "status": "RECEIVED"
+  },
+  "verifiedAt": "2026-12-16T15:08:23.163Z",
+  "scope": "Synthetic local message; no email sent"
+}
